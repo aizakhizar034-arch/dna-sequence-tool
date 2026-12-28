@@ -97,12 +97,12 @@ def analysis_text(r, motif):
 
 
 st.title("FASTA Sequence Analyzer")
-upload = st.sidebar.file_uploader("FASTA file upload karein", type=["fasta", "fa", "fna"])
+upload = st.sidebar.file_uploader("Upload a FASTA file", type=["fasta", "fa", "fna"])
 motif = st.sidebar.text_input("Motif", "ATG").strip().upper()
 page = st.sidebar.radio("Menu", ["Results", "Charts", "Download"])
 
 if not upload:
-    st.info("Side panel se FASTA file upload karein.")
+    st.info("Please upload a FASTA file from the side panel.")
 
 if upload:
     records = parse_fasta(upload.getvalue().decode("utf-8-sig", errors="replace"))
